@@ -7,18 +7,26 @@
 <meta name="description" content="Пять таунхаусов в Варне. Посмотрите на участок с высоты и изучите планировку каждого этажа.">
 <meta property="og:title" content="Пет къщи край Варненското езеро · Varna Lake Five">
 <meta property="og:description" content="Варна, България · 193–246 m² · 3D">
-<meta property="og:image" content="https://fly-jpg.github.io/varna-lake-five/assets/photo/complex-v27.jpg">
+<meta property="og:image" content="https://fly-jpg.github.io/varna-lake-five/assets/photo/overview40.webp">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#183c57">
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="assets/motion/m-sky.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/motion/d-sky.webp" media="(aspect-ratio > 4/5)" fetchpriority="high">
 <link rel="preload" as="font" href="assets/fonts/cormorant-garamond-cyrillic-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=39">
-<script defer src="flight.js?v=39"></script><script defer src="viewer.js?v=39"></script><script defer src="locales.js?v=39"></script><script defer src="rooms.js?v=39"></script><script defer src="app.js?v=39"></script>
+<link rel="stylesheet" href="style.css?v=40">
+<script defer src="flight.js?v=40"></script><script defer src="viewer.js?v=40"></script><script defer src="locales.js?v=40"></script><script defer src="rooms.js?v=40"></script><script defer src="app.js?v=40"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<filter id="drone40" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <!-- Blend a quieter palette only into warm reds. Keep lake and foliage intact. -->
+  <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 -5 0 0 -.12" result="warm"/>
+  <feColorMatrix in="SourceGraphic" type="saturate" values=".42" result="neutral"/>
+  <feComposite in="neutral" in2="warm" operator="in" result="roof"/>
+  <feComposite in="roof" in2="SourceGraphic" operator="over"/>
+  <feComponentTransfer><feFuncR type="linear" slope=".98" intercept=".023"/><feFuncG type="linear" slope=".98" intercept=".022"/><feFuncB type="linear" slope=".98" intercept=".018"/></feComponentTransfer>
+</filter>
 <symbol id="arrow" viewBox="0 0 32 32"><path d="M2 16h27m-9-9 9 9-9 9"/></symbol>
 <symbol id="mark" viewBox="0 0 70 40"><path d="M2 36V15l13-9v30m0-21 13-9v30m0-21 13-9v30m0-21 13-9v30m0-21 13-9v30"/></symbol>
 <symbol id="bed" viewBox="0 0 36 36"><path d="M3 28V18h30v10M3 25h30M6 18V8h24v10M9 18v-5h7v5m4 0v-5h7v5"/></symbol>

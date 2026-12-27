@@ -92,7 +92,7 @@
   down.style.opacity=1-ramp(p,0,.13);down.hidden=p>.14;
   pins.hidden=note.hidden=!(still?p>.45:p>=.565&&p<=.752);arrive.hidden=p<.59;
   if(p>.001&&!still&&!bank)bank=image(base+kind+'-bank.webp');
-  if((p>.012||still)&&!wide){wide=image(base+kind+'-wide.webp?v=30');wide.onerror=()=>{if(!firstError){firstError=true;wide.src='assets/photo/complex-v27.jpg?v=30'}}}
+  if((p>.012||still)&&!wide){wide=image('assets/photo/'+(mobile?'mobile':'overview')+'40.webp');wide.onerror=()=>{if(!firstError){firstError=true;wide.src='assets/photo/complex-v27.jpg?v=30'}}}
   if(false)land=image(base+kind+'-land.webp');
   if(!ctx){if(p>.45&&ready(wide)){sky.parentElement.style.visibility='hidden';stage.style.background='center / contain no-repeat url('+wide.src+')';pins.hidden=note.hidden=true;arrive.hidden=false}else{sky.parentElement.style.visibility='';stage.style.background=''}return}
   if(!ready(wide))pins.hidden=note.hidden=true;

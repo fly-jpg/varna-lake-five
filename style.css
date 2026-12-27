@@ -338,3 +338,4 @@ svg.line36{display:block;flex:none;width:21px;height:21px;fill:none;stroke:curre
 #plan-dialog[data-view=drawing] #plan-image{max-height:calc(94dvh - 350px)}
 @media(max-height:500px){#plan-dialog #plan-image{max-height:45dvh}}
 @media(max-width:740px){#contact .foot39 button{font-size:13px}}
+#pictures img,#photo39 img{filter:url(#drone40)}
