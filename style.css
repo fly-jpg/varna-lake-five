@@ -190,7 +190,7 @@ h1,html[lang=uk] h1{font-size:min(9vw,15svh);font-weight:300}h1 em{font-style:no
 #callback button{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:999px;background:#f3d9b8;color:#23252a;padding:8px 9px 8px 23px;font-size:16px;transition:background .22s,transform .22s}
 #callback button:hover{background:#ffead1;transform:translateY(-2px)}
 #callback button:active{transform:scale(.985)}
-#callback button:after{content:'↗';background:#25282d;color:#fff4e5;display:grid;place-items:center;width:40px;height:40px;font-size:22px;border-radius:50%}
+
 #details34{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;min-height:42px;border:1px solid #e3c9a775;border-radius:30px;padding:0 16px;color:#f5d9b4}
 #details34:hover{background:#ffffff0d}
 #schedule34{width:min(94vw,620px);max-height:88dvh;overscroll-behavior:contain;border-radius:22px;background:#faf8f4;color:#23252a}
@@ -215,3 +215,14 @@ h1,html[lang=uk] h1{font-size:min(9vw,15svh);font-weight:300}h1 em{font-style:no
 #plan-tabs [data-plan]{flex:1}
 #plan-tabs button.active,#floors button.active{background:#f1d4ad;color:#191d23;font-weight:600;box-shadow:0 2px 9px #0002}
 @media(max-width:740px){#plan-tabs button[data-plan],#floors button[data-floor]{padding:9px 4px;min-height:40px}#plan-tabs .turn{display:none}}
+svg.line36{display:block;flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;transform:none}
+#callback button .line36{box-sizing:border-box;width:40px;height:40px;padding:10px;border-radius:50%;background:#25282d;color:#fff4e5}
+#interior #next{display:none}
+#interior #floors{left:50%;right:auto;transform:translateX(-50%);width:max-content;bottom:max(7%,calc(env(safe-area-inset-bottom) + 10px));padding:5px;gap:4px;background:#15191ecc;border:1px solid #ffffff30;border-radius:50px}
+#floors .turn,#interior #zoom button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;border:0;border-radius:50%;padding:0}
+#floors .turn{background:#ffffff17}
+#floors .turn:active,#interior #zoom button:active{background:#ffffff35}
+#interior #zoom{display:grid;top:auto;bottom:max(14px,calc(env(safe-area-inset-bottom) + 10px));left:auto;right:max(12px,env(safe-area-inset-right));transform:none;gap:0;border-radius:30px;background:#15191ea8;border:1px solid #ffffff30}
+#zoom .line36{width:17px;height:17px}
+@media(max-width:900px){#floors button[data-floor] span{display:none}#interior #floors{bottom:15%;gap:2px}#floors button[data-floor]{min-width:40px}}
+@media(max-height:500px){#interior #floors{bottom:4px;padding:2px}#interior #model-view{top:17%;height:65%}}
