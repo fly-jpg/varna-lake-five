@@ -19,7 +19,7 @@ async function select(id,animate=true){
  const decoded=img.decode().catch(async()=>{await delay(150);img.src=src(n)+'&retry=1';return img.decode()}).catch(()=>{img.src='assets/photo/complex-v27.jpg?v=31';return img.decode().catch(()=>{})});
  await Promise.all([delay(motion?165:0),Promise.race([decoded,delay(450)])]);
  if(ticket!==token)return;
- $('#number').textContent=$('#counter').textContent=pad(n);
+ $('#number').textContent='№'+n;$('#counter').textContent=pad(n);
  updateFacts();
  copy.getAnimations().forEach(a=>a.cancel());
  if(motion){
@@ -43,7 +43,8 @@ function showPlan(n){
  preview=n;
  $('#rotate').hidden=noGL;
 
- $('#plan-title').textContent=t('house')+' '+pad(selected)+' · '+t('floor'+n);
+ $('#plan-house').textContent=t('house')+' №'+selected;
+ $('#plan-title').textContent=t('floor'+n);
  $('#plan-image').src='assets/plans/'+home().type+'-'+n+'.jpg?v=31';
  $('#plan-image').alt=$('#plan-title').textContent;
  document.querySelectorAll('[data-plan]').forEach(b=>{const on=Number(b.dataset.plan)===n;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
@@ -59,7 +60,7 @@ async function loadFloor(n){
   document.dispatchEvent(new Event('roomopen'));room.showModal();
   if(!reduced.matches)room.animate([{opacity:0,transform:'scale(.965)'},{opacity:1,transform:'none'}],{duration:470,easing:'cubic-bezier(.22,.7,.21,1)'});
  }
- $('#room-eyebrow').textContent=t('house')+' '+pad(selected);
+ $('#room-eyebrow').textContent=t('house')+' №'+selected;
  $('#room-name').textContent=t('floor'+n);
  $('#next').textContent=n<3?t('floor'+(n+1)):t('back');
  document.querySelectorAll('[data-floor]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.floor)===n);b.setAttribute('aria-pressed',String(Number(b.dataset.floor)===n))});
@@ -106,7 +107,7 @@ document.addEventListener('keydown',e=>{
  if(room.open&&modelViewer){e.preventDefault();modelViewer.yaw+=inc*.2;modelViewer.draw()}
  else if($('#residences').getBoundingClientRect().bottom>innerHeight*.45&&gallery.getBoundingClientRect().top<innerHeight*.45){e.preventDefault();move(inc)}
 });
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 $('#rotate').onclick=()=>{plan.close();if(!room.open||preview!==floor)loadFloor(preview)};
 plan.addEventListener('close',()=>{if(noGL&&room.open)room.close()});
 $('#plus').onclick=()=>modelViewer?.zoom(.86);
@@ -181,7 +182,7 @@ function translate(code){
  for(const b of all('[data-alt]'))b.alt=t(b.dataset.alt);
  $('#sky').alt=t('sky');
  $('h1').innerHTML=t('h1')+'<br><em>'+t('h2')+'</em>';
- for(const [sel,key] of Object.entries({'.place':'place','.down span':'down','.map-note':'pick','.index .label':'homes','#plans':'scheme','#close-plan':'close'}))$(sel).textContent=t(key);
+ for(const [sel,key] of Object.entries({'.place':'place','.down span':'down','.map-note':'pick','.index .label':'homes','#plans':'scheme'}))$(sel).textContent=t(key);
  for(const [sel,key] of Object.entries({'#flight':'fly','#residences':'homes','#pins':'pick','.stepper':'homes','#houses':'choose','#prev':'prevHome','#next-home':'nextHome','#floors':'selectFloor','#plan-tabs':'selectFloor','#model-view':'model'}))$(sel).setAttribute('aria-label',t(key));
  for(const b of all('[data-house]'))b.setAttribute('aria-label',t('house')+' '+b.dataset.house);
  for(const b of all('[data-floor]'))b.querySelector('span').textContent=t('floor'+b.dataset.floor);
@@ -266,7 +267,7 @@ function glide34(){
 $('.down').onclick=e=>{if(!reduced.matches){e.preventDefault();glide34()}};
 $('#details34').onclick=()=>{
  const modal=$('#schedule34');
- $('#unit34').textContent=t('house')+' '+pad(selected);
+ $('#unit34').textContent=t('house')+' №'+selected;
  $('#rows34').innerHTML='<p>'+t(home().type)+'</p>'+roomList34(home().type);
  modal.onclose=()=>{if(portrait.matches)panel.scrollIntoView({behavior:"instant",block:"start"})};
  modal.showModal();modal.scrollTop=0;
@@ -275,14 +276,16 @@ $('#houses').addEventListener('click',()=>{
  if(portrait.matches)panel.scrollIntoView({behavior:'instant',block:'start'});
 });
 const sheet35=$('#plan-image');
+const surface37=$('.sheet37');
 sheet35.draggable=false;
 let start35=null;
-sheet35.addEventListener('pointerdown',e=>{
+surface37.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button'))return;
  start35=e.isPrimary&&e.button===0?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
- if(start35)sheet35.setPointerCapture(e.pointerId);
+ if(start35)surface37.setPointerCapture(e.pointerId);
 });
-sheet35.addEventListener('pointercancel',()=>start35=null);
-sheet35.addEventListener('pointerup',e=>{
+surface37.addEventListener('pointercancel',()=>start35=null);
+surface37.addEventListener('pointerup',e=>{
  const a=start35;start35=null;
  if(!a||a.id!==e.pointerId)return;
  const dx=e.clientX-a.x;

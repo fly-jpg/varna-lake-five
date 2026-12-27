@@ -226,3 +226,26 @@ svg.line36{display:block;flex:none;width:21px;height:21px;fill:none;stroke:curre
 #zoom .line36{width:17px;height:17px}
 @media(max-width:900px){#floors button[data-floor] span{display:none}#interior #floors{bottom:15%;gap:2px}#floors button[data-floor]{min-width:40px}}
 @media(max-height:500px){#interior #floors{bottom:4px;padding:2px}#interior #model-view{top:17%;height:65%}}
+#plan-dialog{border-radius:22px;padding:14px}
+#plan-dialog .modal-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#plan-house{font-size:clamp(12px,3vw,16px);color:#615e59}
+#plan-title{font-size:clamp(16px,4.6vw,26px);text-align:center;margin:0}
+#close-plan{justify-self:end;width:44px;height:44px;border-radius:50%;background:#24272b0e;display:grid;place-items:center}
+#close-plan:focus:not(:focus-visible){outline:none}
+#plan-tabs{background:#eae7e1;border-radius:30px;padding:3px;gap:2px;flex-wrap:nowrap;margin:10px 0}
+#plan-tabs button[data-plan]{font-size:clamp(11px,3vw,15px);padding:6px 2px;min-height:40px}
+#plan-tabs button.active{background:#24282d;color:#fff4df}
+.sheet37{position:relative;overflow:hidden;border-radius:14px;touch-action:pan-y pinch-zoom}
+.sheet37 .turn,#gallery .stepper button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:white;background:#12192142;border:1px solid #ffffff85;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sheet37 .turn{position:absolute;top:50%;transform:translateY(-50%);left:6px}
+.sheet37 .turn:last-child{left:auto;right:6px}
+#rotate:not([hidden]){display:flex;justify-content:center;gap:10px;width:100%;border:0;background:#24282d;color:#ffe1b9;border-radius:40px;min-height:50px;font-weight:600;font-size:16px;margin-top:12px}
+#rotate[hidden]{display:none}
+@media(max-width:740px) and (orientation:portrait){
+ #gallery{height:min(75vw,42svh);padding:0}
+ #gallery .shots,#gallery:after{top:0;height:100%}
+ #gallery .shots img{object-fit:cover}
+ #gallery .stepper{bottom:50%}
+ #gallery .overview,#gallery .angles{background:#161b22ad;border-radius:30px;top:5px}
+ #gallery .overview{padding:0 10px;left:6px;min-height:34px}
+}
