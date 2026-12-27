@@ -88,7 +88,7 @@
   else{current+=(goal-current)*(1-Math.exp(-delta/72));schedule()}
   const p=current;
   const t=still?(p>.45?1:0):ramp(p,.13,.34);
-  title.style.opacity=1-t;title.style.transform='translate3d(0,'+(-50-t*22)+'%,0) scale('+(1-.045*t)+')';
+  title.inert=t>.5;title.style.opacity=1-t;title.style.transform='translate3d(0,'+(-50-t*22)+'%,0) scale('+(1-.045*t)+')';
   down.style.opacity=1-ramp(p,0,.13);down.hidden=p>.14;
   pins.hidden=note.hidden=!(still?p>.45:p>=.565&&p<=.752);arrive.hidden=p<.59;
   if(p>.001&&!still&&!bank)bank=image(base+kind+'-bank.webp');

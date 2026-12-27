@@ -19,8 +19,10 @@ async function select(id,animate=true){
  const decoded=img.decode().catch(async()=>{await delay(150);img.src=src(n)+'&retry=1';return img.decode()}).catch(()=>{img.src='assets/photo/complex-v27.jpg?v=31';return img.decode().catch(()=>{})});
  await Promise.all([delay(motion?165:0),Promise.race([decoded,delay(450)])]);
  if(ticket!==token)return;
+ if(params39.has('house')&&String(n)!==new URL(location.href).searchParams.get('house'))history.replaceState(null,'',link39(n));
  $('#number').textContent='№'+n;$('#counter').textContent=pad(n);
  updateFacts();
+ later39(n);
  copy.getAnimations().forEach(a=>a.cancel());
  if(motion){
   copy.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.7,.25,1)'});
@@ -48,7 +50,7 @@ function showPlan(n){
  $('#expand38').hidden=!drawing;
  $('#site38').hidden=!site;
  if(site)drawSite38();
- preview=n;
+ preview=n;warm39(n);
  $('#rotate').hidden=noGL;
 
  $('#plan-house').textContent=t('house')+' №'+selected;
@@ -59,7 +61,7 @@ function showPlan(n){
 }
 function flat(){
  if(!room.open)return;
- $('#status').textContent=t('flat');noGL=true;
+ room.removeAttribute('aria-busy');$('#status').textContent=t('flat');noGL=true;
  showPlan(floor);if(!plan.open)plan.showModal();
 }
 async function loadFloor(n){
@@ -72,7 +74,7 @@ async function loadFloor(n){
  $('#room-name').textContent=t('floor'+n);
  $('#next').textContent=n<3?t('floor'+(n+1)):t('back');
  document.querySelectorAll('[data-floor]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.floor)===n);b.setAttribute('aria-pressed',String(Number(b.dataset.floor)===n))});
- if(entering)model.style.opacity='0';$('#status').textContent=t('loading');
+ if(entering)model.style.opacity='0';room.setAttribute('aria-busy','true');$('#status').textContent=t('loading');
  try{
   if(!modelViewer)modelViewer=new FloorViewer(model);noGL=false;
   if(entering)modelViewer.reset();
@@ -83,7 +85,7 @@ async function loadFloor(n){
   });
   const ok=await ready;
   if(!ok||run!==request||!room.open)return;
-  modelViewer.draw();model.style.opacity='1';$('#status').textContent=t('drag');
+  room.removeAttribute('aria-busy');modelViewer.draw();model.style.opacity='1';$('#status').textContent=t('drag');
  }catch{if(run===request)flat()}
 }
 model.addEventListener('modelerror',flat);
@@ -110,7 +112,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.plan)showPlan(+b.dataset.plan);
 });
 document.addEventListener('keydown',e=>{
- if($('#schedule34').open||plan.open||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+ if($('#box39').open||$('#schedule34').open||plan.open||!['ArrowRight','ArrowLeft'].includes(e.key))return;
  const inc=e.key==='ArrowRight'?1:-1;
  if(room.open&&modelViewer){e.preventDefault();modelViewer.yaw+=inc*.2;modelViewer.draw()}
  else if($('#residences').getBoundingClientRect().bottom>innerHeight*.45&&gallery.getBoundingClientRect().top<innerHeight*.45){e.preventDefault();move(inc)}
@@ -126,13 +128,12 @@ function updateFacts(){
  $('#total31').textContent=home().type==='large'?'≈ 246 м²':'≈ 193 м²';
  $('#position').textContent=t(selected===1?'left':selected===5?'right':'mid');
  $('#living').textContent=home().type==='large'?'36,05':'36,67';
- $('#description').textContent=t(home().type);
+ $('#description').textContent=$('#more39 p').textContent=t(home().type);
  const en=locale==='en',cost=home().type==='large'?260000:220000;
  $('#amount').textContent=en?'€'+cost.toLocaleString('en-GB'):String(cost/1000)+' 000 €';
  $('#dimension').textContent=en?'3.30 × 5.50 m':'3,30 × 5,50 м';
  $('#unit').textContent=en?'m²':'м²';
  if(en){$('#living').textContent=$('#living').textContent.replace(',','.');$('#total31').textContent=$('#total31').textContent.replace('м²','m²')}
- $('#callback p').textContent='';
  for(const b of all('[data-preview]')){
   const i=b.dataset.preview;
   b.querySelector('span').textContent=t('floor'+i);
@@ -221,8 +222,6 @@ for(const b of all('.turn'))b.onclick=()=>{
  const n=((plan.open?preview:floor)+Number(b.dataset.dir)+2)%3+1;
  if(plan.open)showPlan(n);else loadFloor(n);
 };
-$('#callback').onsubmit=e=>{e.preventDefault();$('#callback p').textContent=t('offline');e.target.reset()};
-$('#phone31').addEventListener('input',()=>$('#callback p').textContent='');
 for(const button of all('[data-side]'))button.onclick=()=>{
  side=button.dataset.side;
  all('[data-side]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
@@ -233,7 +232,7 @@ let gesture=null;
 const panel=$('#residences'),pan=$('#panorama');
 document.addEventListener('touchstart',e=>{
  gesture=null;
- if(e.touches.length!==1||room.open||plan.open||e.target.closest('.mast'))return;
+ if(e.touches.length!==1||document.querySelector("dialog[open]")||room.open||plan.open||e.target.closest('.mast'))return;
  const {clientX:x,clientY:y}=e.touches[0],top=panel.getBoundingClientRect().top;
  if(top < -5||!e.target.closest('#flight,#residences'))return;
  gesture={x,y,top,card:e.target.closest('#residences'),step:top<=5?2:pan.getBoundingClientRect().top>innerHeight*.45?0:1};
@@ -327,3 +326,110 @@ $('#expand38').onclick=()=>{
 $('#more38').onclick=()=>resize38(1.5);
 $('#less38').onclick=()=>resize38(1/1.5);
 $('#exit38').onclick=()=>zoom38.close();
+
+// V39 — browsing and sharing
+const box39=$('#box39'),body39=$('#body39');
+const title39=(n=selected)=>t('house')+' №'+n;
+const price39=n=>new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(homes[n-1].type==='large'?260000:220000);
+const sqm39=n=>String(n).replace('.',locale==='en'?'.':',')+(locale==='en'?' m²':' м²');
+function link39(n=selected,f=0){
+ const url=new URL(location.pathname,location.origin);
+ url.searchParams.set('house',n);url.searchParams.set('lang',locale);
+ if(f)url.searchParams.set('floor',f);
+ return url.href;
+}
+function open39(key,html){
+ $('#heading39').textContent=t(key);body39.innerHTML=html;box39.showModal();box39.scrollTop=0;
+}
+$('#exit39').onclick=()=>box39.close();
+let toastTimer39;
+function toast39(text){
+ const node=$('#toast39');node.textContent=text;node.hidden=false;clearTimeout(toastTimer39);
+ toastTimer39=setTimeout(()=>node.hidden=true,2500);
+}
+async function send39(text,copy=false){
+ try{
+  if(!copy&&navigator.share){await navigator.share({title:title39(),...(text.startsWith('http')?{url:text}:{text})});return}
+  await navigator.clipboard.writeText(text);
+  if(box39.open)$('#feedback39').textContent=t('done39');else if(plan.open){$('#sendFloor39').textContent=t('done39');setTimeout(()=>$('#sendFloor39').textContent=t('share39'),1800)}else toast39(t('done39'));
+ }catch(e){if(e.name!=='AbortError')window.prompt(t('copy39'),text)}
+}
+$('#share39').onclick=()=>send39(link39());
+function visit39(){
+ const draft=[t('request39'),title39()+' · '+price39(selected),link39()].join('\n');
+ open39('visit39','<h3>'+title39()+' · '+price39(selected)+'</h3><p>'+t('notice39')+'</p><textarea rows="5" aria-label="'+t('visit39')+'"></textarea><div class="main39"><button id="copy39">'+t('copy39')+'</button><button class="gold39" id="send39">'+t('share39')+'</button></div><p role="status" id="feedback39"></p>');
+ const field=$('#body39 textarea');field.value=draft;
+ $('#copy39').onclick=()=>send39(field.value,true);
+ $('#send39').onclick=()=>send39(field.value);
+}
+$('#visit39').onclick=$('#contact39').onclick=visit39;
+for(const b of all('[data-lang]'))b.addEventListener('click',()=>{if(params39.has('house'))history.replaceState(null,'',link39());$('#pdf39').setAttribute('aria-label',t('print39'))});
+function compare39(){
+ const rows=[['price',price39(2),price39(1)],['area31',sqm39(193),sqm39(246)],['bedFloor',3,3],['study39','—',sqm39(9.13)],['living',sqm39(36.67),sqm39(36.05)],['ver39',sqm39(17.38),sqm39(22.13)],['floor3',t('winter39'),t('attic39')],['parking',2,2]];
+ open39('compare39','<table><thead><tr><th>'+t('house')+'</th><th>№ 2, 3</th><th>№ 1, 4, 5</th></tr></thead><tbody>'+rows.map(([k,a,b])=>'<tr><th>'+t(k)+'</th><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</tbody></table><p>'+t('estimate')+' '+t('provisional39')+'.</p><p>'+t('pick39')+'</p><div id="jump39">'+homes.map(h=>'<button aria-pressed="'+(selected===h.id)+'">№'+h.id+'</button>').join('')+'</div>');
+ all('#jump39 button').forEach((b,i)=>b.onclick=()=>{box39.close();started=true;select(i+1);panel.scrollIntoView({behavior:'instant'})});
+}
+$('#compare39').onclick=compare39;
+$('#pick39').onclick=()=>reduced.matches?pan.scrollIntoView({behavior:'instant'}):glide34();
+new IntersectionObserver(([e],o)=>{
+ if(!e.isIntersecting)return;
+ o.disconnect();all('[data-tile]').forEach(node=>node.setAttribute('href',node.dataset.tile));
+},{rootMargin:'320px'}).observe($('#location'));
+const good39=()=>!navigator.connection?.saveData&&!['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
+let neighbour39,pre39;
+function later39(n){
+ clearTimeout(neighbour39);
+ neighbour39=setTimeout(()=>{
+ if(!good39()||!started||selected!==n||panel.getBoundingClientRect().top>=innerHeight)return;
+ for(const id of [(n%5)+1,(n+3)%5+1]){const img=new Image();img.fetchPriority='low';img.src=src(id)}
+ },950);
+}
+function warm39(n){
+ clearTimeout(pre39);
+ pre39=setTimeout(()=>{
+ if(!good39()||!plan.open||room.open||view38!=='render'||preview!==n)return;
+ for(const ext of ['-light.jpg','-height.png']){const i=new Image();i.fetchPriority='low';i.src='assets/models/'+home().type+'-'+n+ext+'?v=31'}
+ },800);
+}
+let hintSeen39=false;
+new IntersectionObserver(([e],o)=>{
+ if(!e.isIntersecting||hintSeen39)return;
+ hintSeen39=true;o.disconnect();later39(selected);
+ try{if(sessionStorage.getItem('hint39'))return;sessionStorage.setItem('hint39','1')}catch{}
+ const tip=document.createElement('span');tip.id='hint39';tip.textContent=t('hint39');gallery.append(tip);setTimeout(()=>tip.remove(),2800);
+},{threshold:.7}).observe(gallery);
+
+function photos39(){
+ let i=topic;
+ open39('gallery39','<div id="photo39"><img draggable="false"></div><div class="photoNav39"><button data-step="-1" aria-label="'+t('prevPhoto')+'">←</button><span aria-live="polite"></span><button data-step="1" aria-label="'+t('nextPhoto')+'">→</button></div>');
+ function next(d){
+  i=(i+d+4)%4;
+  const img=$('#photo39 img');img.alt=t(['view','quiet','plot','drone'][i]);img.src='assets/place/'+[3,5,2,1][i]+'-1680.webp';
+  $('.photoNav39 span').textContent=img.alt+' · '+(i+1)+' / 4';
+ }
+ next(0);for(const b of all('[data-step]'))b.onclick=()=>next(+b.dataset.step);
+ let origin;
+ const frame=$('#photo39');
+ frame.onpointerdown=e=>{origin=e.clientX;frame.setPointerCapture(e.pointerId)};
+ frame.onpointerup=e=>{if(Math.abs(e.clientX-origin)>32)next(e.clientX<origin?1:-1)};
+ frame.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')next(e.key==='ArrowRight'?1:-1)};
+ frame.tabIndex=0;frame.focus();
+}
+$('#full39').onclick=photos39;
+$('#pictures').onclick=photos39;
+$('#sendFloor39').onclick=()=>send39(link39(selected,preview));
+$('#footCompare39').onclick=compare39;
+$('#footShare39').onclick=()=>send39(link39());
+let tap39=0;
+paper38.addEventListener('click',()=>{const now=Date.now();if(now-tap39<350){resize38(paper38.clientWidth>pane38.clientWidth?0.1:2);tap39=0}else tap39=now});
+$('#pdf39').setAttribute('aria-label',t('print39'));
+$('#pdf39').onclick=async()=>{
+ const area=$('#print39'),n=selected,type=home().type;
+ area.innerHTML='<section><h1>'+title39()+' · '+price39(n)+'</h1><p>'+t('place')+' · '+t('provisional39')+'</p><img src="'+src(n)+'"><p>'+t(type)+'</p><p>'+t('area31')+' '+$('#total31').textContent+' · '+t('parking')+' 2</p><small>'+t('estimate')+' '+t('disclaimer')+'</small><p>'+link39(n)+'</p></section><article>'+roomList34(type)+'</article>'+[1,2,3].map(f=>'<section><h2>'+title39(n)+' · '+t('floor'+f)+'</h2><img src="assets/plans/'+type+'-'+f+'.png"><p>'+link39(n,f)+'</p></section>').join('');
+ try{await Promise.all(all('#print39 img').map(i=>i.decode()));window.print()}catch{toast39(t('flat'))}
+};
+const startHome39=Number(params39.get('house')),startFloor39=Number(params39.get('floor'));
+if(homes.some(h=>h.id===startHome39)){
+ started=true;select(startHome39,false);
+ requestAnimationFrame(()=>{panel.scrollIntoView({behavior:'instant'});if([1,2,3].includes(startFloor39)){showPlan(startFloor39);plan.showModal()}});
+}

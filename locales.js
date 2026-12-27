@@ -34,7 +34,8 @@ const phrases={
  shore:['Берег Варненского озера с высоты','Брегът на Варненското езеро отвисоко','Берег Варненського озера з висоти'],
  disclaimer:['Дома показаны в проекте. Снимки местности сделаны с дрона.','Къщите са визуализации по проект. Снимките на района са от дрон.','Будинки показано за проєктом. Краєвиди знято з дрона.']
 };
-let locale='ru';
+const params39=new URLSearchParams(location.search),languages39=['ru','bg','uk','en'];
+let locale=[params39.get('lang'),...(navigator.languages||[navigator.language]).map(s=>s.split('-')[0])].find(s=>languages39.includes(s))||'en';
 try{const saved=localStorage.getItem('varna.locale');if(['ru','bg','uk','en'].includes(saved))locale=saved}catch{}
 const t=k=>phrases[k][['ru','bg','uk','en'].indexOf(locale)];
 

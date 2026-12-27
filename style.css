@@ -264,3 +264,77 @@ svg.line36{display:block;flex:none;width:21px;height:21px;fill:none;stroke:curre
 #zoom38 div{height:calc(100% - 60px);overflow:auto;overscroll-behavior:contain}
 #zoom38 img{display:block;max-width:none;height:auto}
 #site38 svg{stroke:none}#site38 text{font-weight:500}
+/* V39 */
+#offer39{font-size:clamp(13px,1.3vw,19px);margin:22px auto 16px;text-shadow:0 2px 8px #0816289c}
+#pick39,.gold39{border-radius:32px;background:#ebcda6;color:#1c2025;font-weight:650;min-height:46px;padding:0 22px}
+#pick39{pointer-events:auto;background:#faf8f4;box-shadow:0 3px 25px #101f3420}
+#pick39:hover,.gold39:hover{background:#ffead1}
+.main39,.tools39,#jump39,.photoNav39{display:flex;align-items:center;gap:10px}
+.main39>*{flex:1}
+.main39 #enter{font-size:clamp(13px,1.15vw,17px);min-height:46px;padding:0 8px 0 0}
+.main39 #enter svg{width:24px}
+.main39 .gold39{padding:0 8px}
+.tools39{justify-content:space-between}
+.tools39 button,#more39 summary{min-height:44px;font-size:13px;color:#eddbc7;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#eddbc760}
+#more39,#print39,#contact [hidden],#toast39[hidden]{display:none}
+#contact{display:block;text-align:center}
+#contact p{max-width:510px;margin:auto}
+#contact39{margin:18px auto}
+#hint39,#toast39{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#121920cc;color:white;font-size:12px;padding:7px 14px;border-radius:24px;z-index:4;white-space:nowrap;pointer-events:none}
+#toast39{position:fixed;bottom:12%;z-index:80}
+#box39{background:#faf8f4;color:#23262b;border-radius:21px;padding:18px;width:min(94vw,630px);max-height:92dvh;overscroll-behavior:contain}
+#box39 header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+#box39 h2{font-size:clamp(20px,4vw,27px);letter-spacing:-.03em}
+#box39 button{min-height:44px;min-width:44px;border-radius:26px}
+#exit39,.photoNav39 button,#jump39 button,#copy39{background:#e8e5de;color:#25282d;font-size:18px}
+#exit39{font-size:25px}
+#body39 table{border-collapse:collapse;width:100%;font-size:clamp(11px,3vw,15px);font-variant-numeric:tabular-nums}
+#body39 th,#body39 td{padding:10px 3px;border-bottom:1px solid #25282d21;text-align:center}
+#body39 th:first-child{text-align:left;width:35%;font-weight:500}
+#body39 td{width:32.5%}
+#body39 p{margin:14px 0;font-size:13px}
+#jump39,.photoNav39{justify-content:space-between;gap:3px}
+#jump39 [aria-pressed=true]{background:#24282d;color:white}
+#body39 textarea{font:inherit;width:100%;border:1px solid #cac5be;background:white;border-radius:12px;padding:12px;font-size:16px;margin-bottom:16px}
+#full39{position:absolute;right:14px;top:14px;display:grid;place-items:center;background:#1016208c;border-radius:50%;width:44px;height:44px}
+#pictures{cursor:zoom-in}
+#box39:has(#photo39){background:#171b20;color:white;width:100vw;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding:16px}
+#photo39{height:calc(100dvh - 156px);touch-action:pan-y pinch-zoom;outline:none}
+#photo39 img{object-fit:contain;width:100%;height:100%}
+.photoNav39{margin-top:12px}
+#interior[aria-busy=true] #status:before{content:'';display:inline-block;width:14px;height:14px;border:2px solid #fff4;border-top-color:#ebcda6;border-radius:100%;margin-right:9px;animation:spin39 .85s linear infinite}
+@keyframes spin39{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){button:active{opacity:.76}}
+@media(max-width:740px){
+ #gallery .angles button,#gallery .overview,#houses button,#copy #details34{min-height:44px}
+ #houses button{min-width:44px}
+ #gallery .angles{padding:0}
+ #gallery .overview{background:#171c23ae}
+ #copy #details34{margin:2px 0}
+ #gallery{height:min(75vw,39svh)}
+ #residences .info{gap:2px}
+ #gallery .angles button{padding-inline:9px}
+ .index .label{font-size:9px}
+ #houses{gap:0}
+}
+@media(max-width:740px) and (max-height:715px){#more39{display:block}#more39 summary{padding-top:10px}#more39 p{padding:6px 0 14px}#gallery{height:min(75vw,38svh)}}
+@media(max-width:375px){.index .label{display:none}#houses{width:100%;justify-content:space-around}#gallery .angles button,#gallery .overview{font-size:10px;padding-inline:6px}#offer39{font-size:11px}}
+@media(max-height:500px){#offer39{margin:4px}#pick39{min-height:36px}#title h1{font-size:40px}}
+@media print{
+ body>*:not(#print39){display:none!important}
+ html,body,#print39{background:white!important;color:#111!important;overflow:visible!important;height:auto!important;display:block!important}
+ #print39>section,#print39>article{break-before:page;font-size:11pt}
+ #print39>section:first-child{break-before:auto}
+ #print39 img{width:100%;max-height:222mm;object-fit:contain}
+ #print39 h1,#print39 h2{font:600 19pt Manrope,Arial;letter-spacing:0;margin:6mm 0}
+ #print39 article section div{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:3px}
+ #print39 small{margin-left:8px}
+ #print39 p{margin:4mm 0}
+}
+.foot39{display:flex;justify-content:center;gap:24px;margin-top:16px}
+.foot39 button,#sendFloor39{min-height:44px;text-decoration:underline;text-underline-offset:5px}
+#sendFloor39{display:block;margin:auto;font-size:13px}
+#plan-dialog #plan-image{max-height:min(56dvh,calc(96dvh - 306px))}
+#plan-dialog[data-view=drawing] #plan-image{max-height:calc(94dvh - 350px)}
+@media(max-height:500px){#plan-dialog #plan-image{max-height:45dvh}}
+@media(max-width:740px){#contact .foot39 button{font-size:13px}}
