@@ -210,3 +210,8 @@ h1,html[lang=uk] h1{font-size:min(9vw,15svh);font-weight:300}h1 em{font-style:no
 }
 @media(max-width:740px) and (max-height:715px){#copy #description{display:none}}
 .facts dt{min-height:2.4em;align-items:start}.facts>div{justify-content:flex-end}
+#plan-image{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+#plan-tabs button[data-plan],#floors button[data-floor]{border:0;border-radius:99px;padding:9px 12px;transition:background-color .2s,color .2s}
+#plan-tabs [data-plan]{flex:1}
+#plan-tabs button.active,#floors button.active{background:#f1d4ad;color:#191d23;font-weight:600;box-shadow:0 2px 9px #0002}
+@media(max-width:740px){#plan-tabs button[data-plan],#floors button[data-floor]{padding:9px 4px;min-height:40px}#plan-tabs .turn{display:none}}

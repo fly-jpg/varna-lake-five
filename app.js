@@ -46,7 +46,7 @@ function showPlan(n){
  $('#plan-title').textContent=t('house')+' '+pad(selected)+' · '+t('floor'+n);
  $('#plan-image').src='assets/plans/'+home().type+'-'+n+'.jpg?v=31';
  $('#plan-image').alt=$('#plan-title').textContent;
- document.querySelectorAll('[data-plan]').forEach(b=>b.classList.toggle('active',Number(b.dataset.plan)===n));
+ document.querySelectorAll('[data-plan]').forEach(b=>{const on=Number(b.dataset.plan)===n;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
 }
 function flat(){
  if(!room.open)return;
@@ -273,4 +273,20 @@ $('#details34').onclick=()=>{
 };
 $('#houses').addEventListener('click',()=>{
  if(portrait.matches)panel.scrollIntoView({behavior:'instant',block:'start'});
+});
+const sheet35=$('#plan-image');
+sheet35.draggable=false;
+let start35=null;
+sheet35.addEventListener('pointerdown',e=>{
+ start35=e.isPrimary&&e.button===0?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+ if(start35)sheet35.setPointerCapture(e.pointerId);
+});
+sheet35.addEventListener('pointercancel',()=>start35=null);
+sheet35.addEventListener('pointerup',e=>{
+ const a=start35;start35=null;
+ if(!a||a.id!==e.pointerId)return;
+ const dx=e.clientX-a.x;
+ if(Math.abs(dx)<Math.max(32,1.4*Math.abs(e.clientY-a.y)))return;
+ showPlan((preview+(dx<0?3:1))%3+1);
+ if(!reduced.matches)sheet35.animate([{opacity:.55,transform:'translateX('+(dx<0?18:-18)+'px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
 });
