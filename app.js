@@ -39,13 +39,21 @@ gallery.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')||e.bu
 gallery.addEventListener('pointerup',e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];drag=null;if(Math.abs(x)>Math.max(34,Math.abs(y)*1.25))move(x<0?1:-1)});
 gallery.addEventListener('pointercancel',()=>drag=null);
 let preview=1,noGL=false;
+let view38='render';
 function showPlan(n){
+ if(!plan.open)view38='render';
+ const site=view38==='site',drawing=view38==='drawing';
+ plan.dataset.view=view38;
+ for(const b of document.querySelectorAll('button[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view38));
+ $('#expand38').hidden=!drawing;
+ $('#site38').hidden=!site;
+ if(site)drawSite38();
  preview=n;
  $('#rotate').hidden=noGL;
 
  $('#plan-house').textContent=t('house')+' №'+selected;
- $('#plan-title').textContent=t('floor'+n);
- $('#plan-image').src='assets/plans/'+home().type+'-'+n+'.jpg?v=31';
+ $('#plan-title').textContent=site?t('site38'):t('floor'+n);
+ $('#plan-image').src='assets/plans/'+home().type+'-'+n+(drawing?'.png':'.jpg?v=31');
  $('#plan-image').alt=$('#plan-title').textContent;
  document.querySelectorAll('[data-plan]').forEach(b=>{const on=Number(b.dataset.plan)===n;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
 }
@@ -293,3 +301,29 @@ surface37.addEventListener('pointerup',e=>{
  showPlan((preview+(dx<0?3:1))%3+1);
  if(!reduced.matches)sheet35.animate([{opacity:.55,transform:'translateX('+(dx<0?18:-18)+'px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
 });
+function drawSite38(){
+ let x=0;
+ const row=homes.map(h=>{
+  const w=h.type==='large'?88.5:69.5,active=h.id===selected;
+  const item=`<g transform="translate(${x} 0)"><rect width="${w}" height="124" fill="${active?'#a1b792':'#dde5d7'}" stroke="white"/><rect y="99" width="${w}" height="25" fill="#dfceba" stroke="white"/><rect y="124" width="${w}" height="67" fill="${active?'#20272e':'#c3c4c1'}" stroke="white"/><text x="${w/2}" y="165" fill="${active?'white':'#34383a'}" font-size="21">${h.id}</text></g>`;
+  x+=w;return item;
+ }).join('');
+ $('#site38').innerHTML=`<svg viewBox="0 0 404.5 304" text-anchor="middle" role="img" aria-label="${t('house')} №${selected}"><rect width="405" height="304" fill="#eeebe5"/>${row}<text x="202" y="52" font-size="17">${t('gardens38')}</text><text x="202" y="225" font-size="16">${t('parking38')}</text>${Array.from({length:10},(_,i)=>`<rect x="${3+33*i+(i>=5?26:0)}" y="242" width="31" height="55" rx="2" fill="#c6c9cd"/>`).join('')}</svg><p>${t('note38')}</p>`;
+}
+for(const b of all('#views38 button'))b.onclick=()=>{view38=b.dataset.view;showPlan(preview)};
+const zoom38=$('#zoom38'),pane38=$('#zoom38 div'),paper38=$('#zoom38 img');
+function resize38(factor){
+ const ratio=(pane38.scrollLeft+pane38.clientWidth/2)/paper38.clientWidth;
+ const y=(pane38.scrollTop+pane38.clientHeight/2)/paper38.clientHeight;
+ paper38.style.width=Math.max(pane38.clientWidth,Math.min(pane38.clientWidth*5,paper38.clientWidth*factor))+'px';
+ pane38.scrollLeft=ratio*paper38.clientWidth-pane38.clientWidth/2;
+ pane38.scrollTop=y*paper38.clientHeight-pane38.clientHeight/2;
+}
+$('#expand38').onclick=()=>{
+ paper38.src=sheet35.src;paper38.alt=$('#plan-house').textContent+' · '+sheet35.alt;
+ zoom38.showModal();paper38.style.width='100%';
+ pane38.scrollTo(0,0);
+};
+$('#more38').onclick=()=>resize38(1.5);
+$('#less38').onclick=()=>resize38(1/1.5);
+$('#exit38').onclick=()=>zoom38.close();
