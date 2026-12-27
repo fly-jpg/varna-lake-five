@@ -60,3 +60,5 @@ const english=[
 ];
 Object.values(phrases).forEach((list,i)=>list.push(english[i]));
 phrases.price=['Ориентировочная цена','Ориентировъчна цена','Орієнтовна ціна','Indicative price'];
+phrases.front=['Вид спереди','Отпред','Вигляд спереду','Front view'];
+phrases.rear=['Вид сзади','Отзад','Вигляд ззаду','Rear view'];

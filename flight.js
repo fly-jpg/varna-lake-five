@@ -17,7 +17,7 @@
   const w=Math.round(d*width),h=Math.round(d*height);
   if(w!==cv.width||h!==cv.height){cv.width=w;cv.height=h;ctx?.setTransform(w/width,0,0,h/height,0,0)}
   if(mobile!==narrow.matches){mobile=narrow.matches;kind=mobile?'m':'d';epoch++;clear();failed.clear();pending.clear();bank=land=wide=null;firstError=false}
-  still=!ctx||calm.matches||save;get('panorama').style.top=range*(still?1:.655)+'px';schedule()
+  still=!ctx||calm.matches||save;get('panorama').style.top=range+'px';schedule()
  }
  // Keep decoded frames only within a small moving window. Two decoders maximum.
  async function pump(){
@@ -47,13 +47,13 @@
  }
  function photo(p){
   const n=Math.round(clamp((p-.75)/.25)*48)+1;
-  if(!still&&p>.55&&ready(land))request(n);
+  
   const nearest=[...cache.keys()].sort((a,b)=>Math.abs(n-a)-Math.abs(n-b))[0];
   const frame=nearest&&p>.75&&!still&&ready(land)?cache.get(nearest):null;
   const u=frame?ease((nearest-1)/48):0;
-  const start=Math.min(width*1.67,Math.max(width,height*1.25)),end=mobile?Math.min(width*2.15,height*1.72):Math.max(width,height*16/9);
+  const start=Math.min(width*1.105,Math.max(width,height*1.25)),end=mobile?Math.min(width*2.15,height*1.72):Math.max(width,height*16/9);
   const scale=1.033+.042*ramp(p,.4,.7),fw=(start+(end-start)*u)*scale,
-   cx=.513-.055*u,fx=width/2-cx*fw,fy=height*(.516-.016*u)-fw*.28125;
+   cx=.437-.055*u,fx=width/2-cx*fw,fy=height*(.516-.016*u)-fw*.28125;
   // Original camera gate is 1448x1086. A 16:9 aperture uses a 0.065 lens shift.
   const bw=fw*(1+.24*u),bx=fx-fw*.07*u,by=fy-fw*.15875+fw*.212*u;
   const grad=ctx.createLinearGradient(0,0,0,height);grad.addColorStop(0,'#83adc7');grad.addColorStop(.33,'#c7d6de');grad.addColorStop(.45,'#aabcc0');grad.addColorStop(.76,'#414d3d');grad.addColorStop(1,'#23252a');
@@ -82,7 +82,7 @@
  let current=null,last=0;
  function draw(now){
   raf=0;if(document.hidden||document.querySelector("#interior").open)return;
-  const goal=clamp(-flight.getBoundingClientRect().top/range);
+  const goal=clamp(-flight.getBoundingClientRect().top/range)*(still?1:.655);
   const delta=Math.min(42,Math.max(1,now-last));last=now;
   if(current===null||still||Math.abs(goal-current)>.28||Math.abs(goal-current)<.00025)current=goal;
   else{current+=(goal-current)*(1-Math.exp(-delta/72));schedule()}
@@ -90,10 +90,10 @@
   const t=still?(p>.45?1:0):ramp(p,.13,.34);
   title.style.opacity=1-t;title.style.transform='translate3d(0,'+(-50-t*22)+'%,0) scale('+(1-.045*t)+')';
   down.style.opacity=1-ramp(p,0,.13);down.hidden=p>.14;
-  pins.hidden=note.hidden=!(still?p>.45:p>=.565&&p<=.752);arrive.hidden=still||p<.94;
+  pins.hidden=note.hidden=!(still?p>.45:p>=.565&&p<=.752);arrive.hidden=p<.59;
   if(p>.001&&!still&&!bank)bank=image(base+kind+'-bank.webp');
   if((p>.012||still)&&!wide){wide=image(base+kind+'-wide.webp?v=30');wide.onerror=()=>{if(!firstError){firstError=true;wide.src='assets/photo/complex-v27.jpg?v=30'}}}
-  if(p>.39&&!still&&!land)land=image(base+kind+'-land.webp');
+  if(false)land=image(base+kind+'-land.webp');
   if(!ctx){if(p>.45&&ready(wide)){sky.parentElement.style.visibility='hidden';stage.style.background='center / contain no-repeat url('+wide.src+')';pins.hidden=note.hidden=true;arrive.hidden=false}else{sky.parentElement.style.visibility='';stage.style.background=''}return}
   if(!ready(wide))pins.hidden=note.hidden=true;
   if(!p||(!ready(sky)&&(!ready(wide)||p<.45))){cv.classList.remove('live');return}

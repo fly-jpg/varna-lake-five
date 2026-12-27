@@ -10,8 +10,8 @@
 <link rel="preload" as="image" href="assets/motion/m-sky.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/motion/d-sky.webp" media="(aspect-ratio > 4/5)" fetchpriority="high">
 <link rel="preload" as="font" href="assets/fonts/cormorant-garamond-cyrillic-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=32">
-<script defer src="flight.js?v=32"></script><script defer src="viewer.js?v=32"></script><script defer src="locales.js?v=32"></script><script defer src="app.js?v=32"></script>
+<link rel="stylesheet" href="style.css?v=33">
+<script defer src="flight.js?v=33"></script><script defer src="viewer.js?v=33"></script><script defer src="locales.js?v=33"></script><script defer src="app.js?v=33"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -52,7 +52,7 @@
 </section>
 <section id="residences" tabindex="-1" aria-label="Резиденции">
  <div class="gallery" id="gallery">
-  <div class="shots"></div>
+  <div class="shots"></div><div class="angles"><button data-side="front" data-t="front" aria-pressed="true"></button><button data-side="rear" data-t="rear" aria-pressed="false"></button></div>
   <a class="overview" href="#panorama"><svg><use href="#arrow"/></svg> <span data-t="all"></span></a>
   <nav class="stepper" aria-label="Листать резиденции"><button id="prev" aria-label="Предыдущий дом"><svg><use href="#arrow"/></svg></button><span><b id="counter">01</b> <i>/</i> 05</span><button id="next-home" aria-label="Следующий дом"><svg><use href="#arrow"/></svg></button></nav>
  </div>

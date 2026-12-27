@@ -1,4 +1,4 @@
-const CACHE='townhouses-v32-local',CORE=['./','index.html','style.css?v=32','app.js?v=32','locales.js?v=32','flight.js?v=32','viewer.js?v=32'];
+const CACHE='townhouses-v33-local',CORE=['./','index.html','style.css?v=33','app.js?v=33','locales.js?v=33','flight.js?v=33','viewer.js?v=33'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

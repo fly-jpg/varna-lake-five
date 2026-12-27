@@ -6,11 +6,12 @@ const home=()=>homes[selected-1],room=$('#interior'),plan=$('#plan-dialog'),gall
 let selected=1,floor=1,request=0,modelViewer=null,started=false,token=0,drag=null;
 $('#houses').innerHTML=homes.map(h=>'<button data-house="'+h.id+'" aria-label="Дом '+h.id+'">'+pad(h.id)+'</button>').join('');
 $('#pins').innerHTML=homes.map(h=>'<button class="pin" data-house="'+h.id+'" data-x="'+h.x+'" data-y="'+h.y+'" aria-label="Выбрать дом '+h.id+'"><span>'+pad(h.id)+'</span></button>').join('');
-const src=n=>'assets/homes/'+(portrait.matches?'m':'d')+n+'.webp?v=31';
+let side='front';
+const src=n=>'assets/homes/'+side+n+'.webp';
 async function select(id,animate=true){
  selected=(id+4)%5+1;const ticket=++token,n=selected;
  document.querySelectorAll('#houses button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.house===n)));
- const img=new Image();img.alt=t('house')+' '+n+', '+t('facade');img.src=src(n);img.decoding='async';
+ const img=new Image();img.alt=t('house')+' '+n+', '+t(side);img.src=src(n);img.decoding='async';
  const copy=$('#copy'),motion=animate&&!reduced.matches;
  copy.getAnimations().forEach(a=>a.cancel());
  if(motion)copy.animate([{opacity:1},{opacity:.25,transform:'translateY(-5px)'}],{duration:170,fill:'forwards'});
@@ -27,7 +28,7 @@ async function select(id,animate=true){
  }
  await decoded;if(ticket!==token)return;
  const shots=$('.shots');while(shots.children.length>1)shots.firstChild.remove();
- shots.append(img);requestAnimationFrame(()=>{if(ticket===token){img.className='current';setTimeout(()=>{if(ticket===token)while(shots.firstChild!==img)shots.firstChild.remove()},760)}});
+ shots.style.setProperty("--back","url("+img.src+")");shots.append(img);requestAnimationFrame(()=>{if(ticket===token){img.className='current';setTimeout(()=>{if(ticket===token)while(shots.firstChild!==img)shots.firstChild.remove()},760)}});
 }
 function start(){if(!started){started=true;select(selected,false)}}
 new IntersectionObserver(entries=>{if(entries[0].isIntersecting)start()},{rootMargin:'75% 0px'}).observe(gallery);
@@ -184,7 +185,7 @@ function translate(code){
  for(const b of all('[data-house]'))b.setAttribute('aria-label',t('house')+' '+b.dataset.house);
  for(const b of all('[data-floor]'))b.querySelector('span').textContent=t('floor'+b.dataset.floor);
  for(const b of all('[data-plan]'))b.textContent=t('floor'+b.dataset.plan);
- for(const img of all('.shots img'))img.alt=t('house')+' '+selected+', '+t('facade');
+ for(const img of all('.shots img'))img.alt=t('house')+' '+selected+', '+t(side);
  updateFacts();changeTopic(topic);
 }
 for(const b of all('[data-lang]'))b.onclick=()=>{translate(b.dataset.lang);try{localStorage.setItem('varna.locale',locale)}catch{}pop();$('#lang').focus({preventScroll:true})};
@@ -194,6 +195,7 @@ let lastY=scrollY,near=false;
 function compact(){
  const y=scrollY;
  mast.classList.toggle('compact',y>75);
+ if(portrait.matches&&Math.abs(gallery.getBoundingClientRect().top)<10&&!near){mast.classList.add('away');return}
  if(y<75||near||y<lastY-3)mast.classList.remove('away');
  else if(y>lastY+3&&!mast.querySelector('[aria-expanded=true]'))mast.classList.add('away');
  if(Math.abs(y-lastY)>3)lastY=y;
@@ -211,3 +213,38 @@ for(const b of all('.turn'))b.onclick=()=>{
 };
 $('#callback').onsubmit=e=>{e.preventDefault();$('#callback p').textContent=t('offline');e.target.reset()};
 $('#phone31').addEventListener('input',()=>$('#callback p').textContent='');
+for(const button of all('[data-side]'))button.onclick=()=>{
+ side=button.dataset.side;
+ all('[data-side]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ select(selected,false);
+};
+// Each vertical swipe advances one scene. Leave ordinary scrolling below the cards.
+let gesture=null;
+const panel=$('#residences'),pan=$('#panorama');
+document.addEventListener('touchstart',e=>{
+ gesture=null;
+ if(e.touches.length!==1||room.open||plan.open||e.target.closest('.mast'))return;
+ const {clientX:x,clientY:y}=e.touches[0],top=panel.getBoundingClientRect().top;
+ if(top < -5||!e.target.closest('#flight,#residences'))return;
+ gesture={x,y,top,card:e.target.closest('#residences'),step:top<=5?2:pan.getBoundingClientRect().top>innerHeight*.45?0:1};
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+ const g=gesture;if(!g||e.touches.length!==1){gesture=null;return}
+ const a=e.touches[0],dx=a.clientX-g.x,dy=a.clientY-g.y;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
+ if(g.step===2&&dy<0&&Math.abs(dy)>Math.abs(dx)&&panel.offsetHeight>innerHeight+8){gesture=null;return}
+ if(e.cancelable)e.preventDefault();
+},{passive:false});
+document.addEventListener('touchcancel',()=>gesture=null);
+document.addEventListener('touchend',e=>{
+ const g=gesture;gesture=null;if(!g)return;
+ const a=e.changedTouches[0],dx=a.clientX-g.x,dy=a.clientY-g.y;
+ if(Math.abs(dx)>Math.abs(dy)){
+  if(Math.abs(dx)>32&&g.card&&!gallery.contains(e.target))move(dx<0?1:-1);
+  return;
+ }
+ if(Math.abs(dy)<27)return;
+ const dest=[$('#flight'),pan,panel,$('#place')][Math.max(0,g.step+(dy<0?1:-1))];
+ if(dest===panel)start();
+ dest.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+},{passive:true});
