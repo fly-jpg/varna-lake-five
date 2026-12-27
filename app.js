@@ -101,7 +101,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.plan)showPlan(+b.dataset.plan);
 });
 document.addEventListener('keydown',e=>{
- if(plan.open||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+ if($('#schedule34').open||plan.open||!['ArrowRight','ArrowLeft'].includes(e.key))return;
  const inc=e.key==='ArrowRight'?1:-1;
  if(room.open&&modelViewer){e.preventDefault();modelViewer.yaw+=inc*.2;modelViewer.draw()}
  else if($('#residences').getBoundingClientRect().bottom>innerHeight*.45&&gallery.getBoundingClientRect().top<innerHeight*.45){e.preventDefault();move(inc)}
@@ -113,6 +113,7 @@ $('#plus').onclick=()=>modelViewer?.zoom(.86);
 $('#minus').onclick=()=>modelViewer?.zoom(1/.86);
 const all=s=>[...document.querySelectorAll(s)];
 function updateFacts(){
+ $('[data-t=bedFloor]').textContent=t(home().type==='large'?'flex34':'bedFloor');$('#bedsCount').textContent=home().type==='large'?'3 + 1':'3';
  $('#total31').textContent=home().type==='large'?'≈ 246 м²':'≈ 193 м²';
  $('#position').textContent=t(selected===1?'left':selected===5?'right':'mid');
  $('#living').textContent=home().type==='large'?'36,05':'36,67';
@@ -246,5 +247,30 @@ document.addEventListener('touchend',e=>{
  if(Math.abs(dy)<27)return;
  const dest=[$('#flight'),pan,panel,$('#place')][Math.max(0,g.step+(dy<0?1:-1))];
  if(dest===panel)start();
- dest.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+ if(dest===pan&&g.step===0&&!reduced.matches)glide34();
+ else dest.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
 },{passive:true});
+let glideID=0;
+function stopGlide(){cancelAnimationFrame(glideID)}
+for(const ev of ['touchstart','pointerdown','wheel','keydown'])window.addEventListener(ev,stopGlide,{passive:true,capture:true});
+function glide34(){
+ stopGlide();
+ const from=scrollY,delta=pan.getBoundingClientRect().top,start=performance.now();
+ function tick(now){
+  const u=Math.min(1,Math.max(0,(now-start)/1850));
+  scrollTo({top:from+delta*(.5-.5*Math.cos(Math.PI*u)),behavior:'instant'});
+  if(u<1)glideID=requestAnimationFrame(tick);
+ }
+ glideID=requestAnimationFrame(tick);
+}
+$('.down').onclick=e=>{if(!reduced.matches){e.preventDefault();glide34()}};
+$('#details34').onclick=()=>{
+ const modal=$('#schedule34');
+ $('#unit34').textContent=t('house')+' '+pad(selected);
+ $('#rows34').innerHTML='<p>'+t(home().type)+'</p>'+roomList34(home().type);
+ modal.onclose=()=>{if(portrait.matches)panel.scrollIntoView({behavior:"instant",block:"start"})};
+ modal.showModal();modal.scrollTop=0;
+};
+$('#houses').addEventListener('click',()=>{
+ if(portrait.matches)panel.scrollIntoView({behavior:'instant',block:'start'});
+});

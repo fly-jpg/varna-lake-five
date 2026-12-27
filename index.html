@@ -10,8 +10,8 @@
 <link rel="preload" as="image" href="assets/motion/m-sky.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/motion/d-sky.webp" media="(aspect-ratio > 4/5)" fetchpriority="high">
 <link rel="preload" as="font" href="assets/fonts/cormorant-garamond-cyrillic-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=33">
-<script defer src="flight.js?v=33"></script><script defer src="viewer.js?v=33"></script><script defer src="locales.js?v=33"></script><script defer src="app.js?v=33"></script>
+<link rel="stylesheet" href="style.css?v=34">
+<script defer src="flight.js?v=34"></script><script defer src="viewer.js?v=34"></script><script defer src="locales.js?v=34"></script><script defer src="rooms.js?v=34"></script><script defer src="app.js?v=34"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -62,12 +62,12 @@
    <h2><span data-t="house"></span> <em id="number">01</em></h2>
    <div id="position">Крайняя левая секция</div>
    <div class="price"><span data-t="price"></span><strong id="amount"></strong></div><dl class="facts">
-    <div><dt><svg><use href="#bed"/></svg><span data-t="beds"></span></dt><dd>3</dd></div>
+    <div><dt><svg><use href="#bed"/></svg><span data-t="bedFloor"></span></dt><dd id="bedsCount">3</dd></div>
     <div><dt><svg><use href="#levels"/></svg><span data-t="levels"></span></dt><dd>3</dd></div>
     <div><dt><svg><use href="#room"/></svg><span data-t="living"></span></dt><dd><span id="living">36,05</span> <small id="unit">м²</small></dd></div>
     <div><dt><svg><use href="#parking"/></svg><span data-t="parking"></span></dt><dd>2</dd></div>
    </dl>
-   <dl class="spec31"><div><dt data-t="area31"></dt><dd id="total31"></dd></div><div><dt data-t="bay"></dt><dd id="dimension">3,30 × 5,50 м</dd></div></dl><small data-t="estimate"></small><p id="description"></p>
+   <dl class="spec31"><div><dt data-t="area31"></dt><dd id="total31"></dd></div><div><dt data-t="bay"></dt><dd id="dimension">3,30 × 5,50 м</dd></div></dl><small data-t="estimate"></small><button id="details34" aria-haspopup="dialog"><span data-t="details34"></span><span aria-hidden="true">↗</span></button><p id="description"></p>
    <div class="previews"><button data-preview="1"><img alt="" width="360" height="310"><span></span></button><button data-preview="2"><img alt="" width="360" height="310"><span></span></button><button data-preview="3"><img alt="" width="360" height="310"><span></span></button></div>
   </div>
   <button id="enter"><span data-t="open"></span> <svg><use href="#arrow"/></svg></button>
@@ -104,4 +104,4 @@
  <button id="next">Второй этаж</button>
 </dialog>
 <dialog id="plan-dialog" aria-labelledby="plan-title"><div class="modal-head"><h2 id="plan-title"></h2><button id="close-plan">Закрыть</button></div><nav id="plan-tabs" aria-label="Этаж планировки"><button class="turn" data-dir="-1" data-aria="prior">←</button><button data-plan="1">Первый</button><button data-plan="2">Второй</button><button data-plan="3">Мансарда</button><button class="turn" data-dir="1" data-aria="later">→</button></nav><img id="plan-image" alt="Планировка этажа"><button id="rotate" data-t="rotate"></button></dialog>
-</body></html>
+<dialog id="schedule34" aria-labelledby="heading34"><header><div><small id="unit34"></small><h2 id="heading34" data-t="details34"></h2></div><button data-aria="close" onclick="this.closest('dialog').close()">×</button></header><div id="rows34"></div></dialog></body></html>
