@@ -8,6 +8,7 @@ function roomData41(){
  return Array.from(temp.children).filter(el=>el.tagName==='SECTION');
 }
 function render41(){
+ if(room.open) renderFloor43();
  const h=home();
  $('#amount').hidden=!!h.hidePrice;
  $('#meta41').innerHTML=badge41(h)+'≈ '+sqm39(h.area)+' '+t('area31').replace('¹','');
@@ -130,3 +131,31 @@ function lot42(){
  const spaces=Array.from({length:10},(_,i)=>'<span class="'+(Math.ceil((i+1)/2)===selected?'mine42':'')+'">'+(i+1)+'</span>').join('');
  return '<div class="lot42"><div class="lotHouses">'+homes.map(h=>'<span class="'+(selected===h.id?'mine42':'')+'">'+h.id+'</span>').join('')+'</div><div class="bays42">'+spaces+'</div><small>'+t('road42')+'</small></div><p class="legend42">'+t('key42')+' · '+title39()+' · '+parkingPair42(selected)+'</p>';
 }
+
+function renderFloor43(){
+ const list=$('#list43'), price=$('#price43');
+ price.innerHTML='<small>'+title39()+'</small>'+(home().hidePrice?'':price39());
+ list.replaceChildren();
+ const section=roomData41()[floor-1];
+ for(const [i,row] of [...section.querySelectorAll('div')].entries()){
+  const entry=document.createElement('details'),dim=row.querySelector('small');
+  if(dim)dim.remove();
+  entry.innerHTML='<summary><i>'+String(i+1).padStart(2,'0')+'</i>'+row.innerHTML+'</summary>';
+  if(dim)entry.append(dim);
+  else entry.querySelector('summary').onclick=e=>e.preventDefault();
+  list.append(entry);
+ }
+ list.scrollTop=0;
+}
+$('#list43').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+$('#zoom').insertAdjacentHTML('afterbegin','<button id="expand43" aria-pressed="false" data-aria="expand43" aria-label="'+t('expand43')+'"><svg class="line36" viewBox="0 0 24 24"><path d="M4 13v7h7m2-16h7v7M4 20 20 4"/></svg></button>');
+function enlarge43(on){
+ room.classList.toggle('expanded43',on);
+ $('#expand43').setAttribute('aria-pressed',String(on));
+ requestAnimationFrame(()=>modelViewer?.draw());
+}
+$('#expand43').onclick=()=>enlarge43(!room.classList.contains('expanded43'));
+room.addEventListener('close',()=>enlarge43(false));
+const route43=$('.directions a:last-child').cloneNode(true);
+route43.id='route43';
+$('.map31').append(route43);

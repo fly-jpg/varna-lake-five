@@ -1,4 +1,4 @@
-const CACHE='townhouses-v42-local',CORE=['v41.js?v=42','v41.css?v=42','./','index.html','style.css?v=42','app.js?v=42','rooms.js?v=42','locales.js?v=42','flight.js?v=42','viewer.js?v=42'];
+const CACHE='townhouses-v43-local',CORE=['v41.js?v=43','v41.css?v=43','./','index.html','style.css?v=43','app.js?v=43','rooms.js?v=43','locales.js?v=43','flight.js?v=43','viewer.js?v=43'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(path=>new Request(path,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const key of await caches.keys())if(/^townhouses-v[0-9]+-local$/.test(key)&&key!==CACHE)await caches.delete(key);

@@ -73,7 +73,8 @@ async function loadFloor(n){
   if(!reduced.matches)room.animate([{opacity:0,transform:'scale(.965)'},{opacity:1,transform:'none'}],{duration:470,easing:'cubic-bezier(.22,.7,.21,1)'});
  }
  $('#room-eyebrow').textContent=t('house')+' №'+selected;
- $('#room-name').textContent=t('floor'+n);
+ $('#room-name').textContent=t('layout43');
+ window.renderFloor43?.();
  $('#next').textContent=n<3?t('floor'+(n+1)):t('back');
  document.querySelectorAll('[data-floor]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.floor)===n);b.setAttribute('aria-pressed',String(Number(b.dataset.floor)===n))});
  if(entering)model.style.opacity='0';room.setAttribute('aria-busy','true');$('#status').textContent=t('loading');

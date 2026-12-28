@@ -121,3 +121,7 @@ for(const row of [
 phrases.small2Title=phrases.large2Title;
 phrases.small2Note=phrases.large2Note;
 function parkingPair42(n){return '№'+(2*n-1)+' / №'+(2*n)}
+phrases.centre43=['До центра Варны','До центъра на Варна','До центру Варни','To Varna city centre'];
+phrases.drive43=['До Успенского собора на машине без пробок','До Катедралата с кола при свободно движение','До Успенського собору автомобілем без заторів','By car to the cathedral in light traffic'];
+phrases.layout43=['3D-планировка','3D планировка','3D-планування','3D floor plan'];
+phrases.expand43=['Развернуть модель','Разгъни модела','Розгорнути модель','Expand model'];
