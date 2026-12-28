@@ -19,7 +19,7 @@ async function select(id,animate=true){
  copy.getAnimations().forEach(a=>a.cancel());
  if(motion)copy.animate([{opacity:1},{opacity:.25,transform:'translateY(-5px)'}],{duration:170,fill:'forwards'});
  const delay=ms=>new Promise(r=>setTimeout(r,ms));
- const decoded=img.decode().catch(async()=>{await delay(150);img.src=src(n)+'&retry=1';return img.decode()}).catch(()=>{img.src='assets/photo/complex-v27.jpg?v=31';return img.decode().catch(()=>{})});
+ const decoded=img.decode().catch(async()=>{await delay(150);img.src=src(n)+'&retry=1';return img.decode()}).catch(()=>{img.src='assets/photo/complex-v27.jpg?v=44';return img.decode().catch(()=>{})});
  await Promise.all([delay(motion?165:0),Promise.race([decoded,delay(450)])]);
  if(ticket!==token)return;
  if(chosen41&&!plan.open&&!room.open)history.replaceState(history.state,'',link39(n));
@@ -57,7 +57,7 @@ function showPlan(n){
 
  $('#plan-house').textContent=t('house')+' №'+selected;
  $('#plan-title').textContent=t('floor'+n);
- $('#plan-image').src='assets/plans/'+home().type+'-'+n+(drawing?'.png':'.jpg?v=31');
+ $('#plan-image').src='assets/plans/'+home().type+'-'+n+(drawing?'.png':'.jpg?v=44');
  $('#plan-image').alt=$('#plan-title').textContent;
  document.querySelectorAll('[data-plan]').forEach(b=>{const on=Number(b.dataset.plan)===n;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
 }
@@ -144,7 +144,7 @@ function updateFacts(){
   const i=b.dataset.preview;
   b.querySelector('span').textContent=t('floor'+i);
   b.setAttribute('aria-label',t('scheme')+' · '+t('floor'+i));
-  if(started)b.querySelector('img').src='assets/plans/'+home().type+'-'+i+'.webp?v=31';
+  if(started)b.querySelector('img').src='assets/plans/'+home().type+'-'+i+'.webp?v=44';
  }
 }
 const buttons=[$('#lang'),$('#menu')];
@@ -374,7 +374,7 @@ function warm39(n){
  clearTimeout(pre39);
  pre39=setTimeout(()=>{
  if(!good39()||!plan.open||room.open||view38!=='render'||preview!==n)return;
- for(const ext of ['-light.jpg','-height.png']){const i=new Image();i.fetchPriority='low';i.src='assets/models/'+home().type+'-'+n+ext+'?v=31'}
+ for(const ext of ['-light.jpg','-height.png']){const i=new Image();i.fetchPriority='low';i.src='assets/models/'+home().type+'-'+n+ext+'?v=44'}
  },800);
 }
 let hintSeen39=false;
@@ -417,5 +417,5 @@ $('#pdf39').onclick=async()=>{
 const startHome39=Number(params39.get('house')),startFloor39=Number(params39.get('floor'));
 if(homes.some(h=>h.id===startHome39)){
  chosen41=true;started=true;select(startHome39,false);
- requestAnimationFrame(()=>{panel.scrollIntoView({behavior:'instant'});if([1,2,3].includes(startFloor39)){showPlan(startFloor39);plan.showModal()}});
+ requestAnimationFrame(()=>{panel.scrollIntoView({behavior:'instant'});if([1,2,3].includes(startFloor39)){if(params39.get('view')==='3d')loadFloor(startFloor39);else{showPlan(startFloor39);plan.showModal()}}});
 }

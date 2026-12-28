@@ -32,7 +32,7 @@ function info41(){
  const sections=roomData41();
  rows41.innerHTML='<p>'+t('area42')+'</p>'+sections.map((s,i)=>{
  const n=i+1,key=home().type+n;
- return '<details><summary><i>0'+n+'</i>'+feature42(t(key+'Title'),t(key+'Note'))+'</summary><section><h4>'+t('floor'+n)+'</h4>'+s.innerHTML+'<div class="jump41"><button data-preview="'+n+'"><img src="assets/plans/'+home().type+'-'+n+'.webp?v=31" alt="">'+t('drawing38')+'</button><button data-model="'+n+'">'+t('rotate')+'</button></div></section></details>';
+ return '<details><summary><i>0'+n+'</i>'+feature42(t(key+'Title'),t(key+'Note'))+'</summary><section><h4>'+t('floor'+n)+'</h4>'+s.innerHTML+'<div class="jump41"><button data-preview="'+n+'"><img src="assets/plans/'+home().type+'-'+n+'.webp?v=44" alt="">'+t('drawing38')+'</button><button data-model="'+n+'">'+t('rotate')+'</button></div></section></details>';
  }).join('')+'<details id="parking42"><summary><i>P</i>'+feature42(t('pair42')+' '+parkingPair42(selected),t('bay')+' · '+$('#dimension').textContent)+'</summary>'+lot42()+'</details>';
  for(const d of rows41.querySelectorAll('details'))d.ontoggle=()=>{if(d.open)for(const other of rows41.querySelectorAll('details'))if(other!==d)other.open=false};
  rows41.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>loadFloor(+b.dataset.model));
