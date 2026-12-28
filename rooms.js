@@ -100,3 +100,24 @@ for(const text of [
 'common41|Хочу узнать больше о Varna Lake Five и договориться о просмотре.|Бих искал да науча повече за Varna Lake Five и да уговоря оглед.|Хочу дізнатися більше про Varna Lake Five й домовитися про перегляд.|I would like to learn more about Varna Lake Five and arrange a viewing.',
 'roomsLabel41|Площади и размеры|Площи и размери|Площі й розміри|Room dimensions'
 ]){const [key,...values]=text.split('|');phrases[key]=values}
+for(const row of [
+'levels42|3 этажа|3 нива|3 поверхи|3 levels',
+'area42|Площадь включает террасы и веранду. Расчёт по внешним контурам трёх уровней.|Площта включва терасите и верандата и е изчислена по външните контури на трите нива.|Площа включає тераси й веранду. Розраховано за зовнішніми контурами трьох рівнів.|Includes terraces and veranda, measured along the outer edges of all three levels.',
+'large1Title|Кабинет или гостевая|Кабинет или стая за гости|Кабінет або гостьова кімната|Study or guest room',
+'large1Note|Отдельная комната на первом этаже, вдали от спален.|Работете на първия етаж, далеч от спалните.|Окрема кімната на першому поверсі, подалі від спалень.|A separate ground-floor room away from the bedrooms.',
+'small1Title|Гостиная с верандой|Дневна с веранда|Вітальня з верандою|Living room and veranda',
+'small1Note|Из кухни-гостиной можно выйти прямо во двор.|От дневната с кухня се излиза директно на двора.|З кухні-вітальні можна вийти прямо на подвір’я.|Step from the open-plan kitchen and living room into the garden.',
+'large2Title|Три спальни на одном этаже|Три спални на един етаж|Три спальні на одному поверсі|Three bedrooms on one level',
+'large2Note|Все спальни на втором этаже, отдельно от гостиной.|Спалните са на втория етаж, отделени от дневната зона.|Спальні на другому поверсі, окремо від вітальні.|All three bedrooms are upstairs, away from the living area.',
+'large3Title|Мансарда с двумя террасами|Мансарда с две тераси|Мансарда з двома терасами|Loft with two terraces',
+'large3Note|Вторая гостиная с кухней и выходом на террасы.|Дневна с кухня и място за почивка на открито.|Друга вітальня з кухнею та виходом на тераси.|A second lounge with a kitchen and outdoor seating space.',
+'small3Title|Зимний сад и две террасы|Зимна градина и две тераси|Зимовий сад і дві тераси|Winter garden and two terraces',
+'small3Note|Светлая комната между террасами со стороны входа и двора.|Светло помещение между терасите към входа и двора.|Світла кімната між терасами з боку входу та двору.|A light-filled room between the front and rear terraces.',
+'pair42|Два паркоместа|Две паркоместа|Два паркомісця|Parking spaces',
+'key42|Места вашего дома|Местата за вашата къща|Місця вашого будинку|Your allocated spaces',
+'road42|Со стороны въезда|Откъм входа|З боку в’їзду|Entrance side',
+'open|Планировки 3D|3D планове|Планування 3D|3D plans'
+]){const [key,...v]=row.split('|');phrases[key]=v}
+phrases.small2Title=phrases.large2Title;
+phrases.small2Note=phrases.large2Note;
+function parkingPair42(n){return '№'+(2*n-1)+' / №'+(2*n)}
